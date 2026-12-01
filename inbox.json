@@ -200,5 +200,24 @@
    "gratinati",
    "lazio"
   ]
+ },
+ {
+  "id": "inbox-20261201-spaghetti-alle-vongole-varese",
+  "name": "Spaghetti alle vongole di Viviana Varese",
+  "porzioni": 4,
+  "collezione": "Pasta",
+  "date": "2026-12-01",
+  "ingredienti": "1kg vongole\n300g fondo di pesce\n320g spaghetti trafilati al bronzo\n90g olio extravergine di oliva\n2 spicchi aglio\n40g prezzemolo fresco tritato (gambi messi da parte)\nsale grosso q.b.\nvino bianco q.b.\nuova di tonno q.b. (facoltativo)",
+  "preparazione": "1) Sciacqua le vongole, scarta quelle aperte o rotte. Lasciale almeno 2 ore in acqua fredda con un cucchiaio di sale grosso (d'estate in basso in frigo).\n2) In una padella scalda uno spicchio d'aglio schiacciato nell'olio. Risciacqua le vongole, aggiungile a olio caldo con un goccio di vino bianco, copri e cuoci a fuoco vivo finché si aprono.\n3) Sposta le vongole in una ciotola e copri con carta stagnola, così restano morbide nel loro vapore.\n4) Filtra il liquido rimasto in padella con un colino finissimo e mettilo da parte.\n5) Quando le vongole sono fredde, sgusciane la maggior parte, lasciandone alcune nel guscio. Copri di nuovo con la stagnola.\n6) Cuoci gli spaghetti in acqua bollente poco salata e scolali a 1/3 della cottura.\n7) In una padella pulita scalda l'olio con il secondo spicchio d'aglio schiacciato e i gambi del prezzemolo.\n8) Aggiungi il liquido filtrato delle vongole e gli spaghetti. Porta a cottura in padella, aggiungendo poco alla volta il fondo di pesce bollente.\n9) Assaggia e sala solo se serve.\n10) Un minuto prima della fine togli aglio e gambi di prezzemolo. Unisci le vongole (sgusciate e col guscio), un filo di olio crudo e il prezzemolo tritato. Salta.\n11) Impiatta. A piacere, uova di tonno.",
+  "note": "La cremosità viene dall'amido della pasta, che finisce di cuocere in padella.\nIl liquido delle vongole va filtrato con un colino finissimo, per non avere sabbia.\nAl posto degli spaghetti si può usare la busiata siciliana.\nLa fonte non dà il metodo del fondo di pesce né la quantità di vino (q.b.). Prezzemolo 40g come da fonte: da verificare.\nFonte: Viviana Varese, Reporter Gourmet (Media Gourmet).",
+  "fonte": "Viviana Varese",
+  "tags": [
+   "vongole",
+   "pesce",
+   "spaghetti",
+   "primi",
+   "chef",
+   "viviana varese"
+  ]
  }
 ]
