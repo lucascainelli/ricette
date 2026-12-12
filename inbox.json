@@ -224,7 +224,7 @@
   "id": "inbox-20261212-crescia-sfogliata",
   "name": "Crescia sfogliata marchigiana",
   "porzioni": 5,
-  "collezione": "Pizzeria focacce",
+  "collezione": "Pizze focacce, Formaggi e varie",
   "date": "2026-12-12",
   "ingredienti": "500g farina 00\n125ml acqua\n125ml latte\n140g strutto a temperatura ambiente\n8g sale\npepe q.b.",
   "preparazione": "1) Mescola farina, sale e pepe. Aggiungi 60g di strutto, acqua e latte e impasta (a mano o con il gancio).\n2) Quando l'impasto è compatto, lavoralo ancora un minuto e forma una palla. Avvolgi nella pellicola e lascia riposare 30 minuti a temperatura ambiente.\n3) Dividi in 5 parti e stendi ciascuna in una sfoglia di circa 1mm.\n4) Spalma sulle sfoglie lo strutto rimasto (80g in tutto) e arrotola ognuna stretta a cilindro.\n5) Avvolgi ogni cilindro su se stesso a chiocciola.\n6) Copri con pellicola e lascia riposare circa 1 ora.\n7) Stendi di nuovo ogni chiocciola a circa 1mm.\n8) Cuoci su testo o padella di ghisa ben calda, 2-3 minuti per lato.\n9) Servi calda.",
@@ -245,6 +245,14 @@
    "crescia",
    "sfogliata"
   ],
-  "collezione": "Pizzeria focacce"
+  "collezione": "Pizze focacce, Formaggi e varie"
+ },
+ {
+  "id": "inbox-20261212-crescia-collezione-2",
+  "patch": [
+   "crescia",
+   "sfogliata"
+  ],
+  "collezione": "Pizze focacce, Formaggi e varie"
  }
 ]
