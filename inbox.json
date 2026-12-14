@@ -254,5 +254,22 @@
    "sfogliata"
   ],
   "collezione": "Pizze focacce, Formaggi e varie"
+ },
+ {
+  "id": "inbox-20261214-lievito-madre",
+  "name": "Lievito madre solido",
+  "porzioni": 1,
+  "collezione": "Pizze focacce, Formaggi e varie",
+  "date": "2026-12-14",
+  "ingredienti": "200g farina tipo 1 macinata a pietra\n100g acqua",
+  "preparazione": "1) Sterilizza il barattolo. Impasta farina e acqua, forma un panetto e incidilo a croce. Facoltativo: 1 cucchiaio di miele d'acacia per accelerare.\n2) Mettilo nel barattolo, copri con pellicola forata e lascia 48 ore.\n3) Giorno 3: tieni solo il cuore, scartando la parte secca. Pesalo, aggiungi pari peso di farina e metà di acqua, impasta e lascia 24 ore.\n4) Giorno 5: ripeti il rinfresco e lascia 24 ore.\n5) Fino al giorno 30: rinfresca ogni 24 ore. È pronto quando triplica in 4-5 ore e profuma di pane, poco acido. Segna il livello con un elastico.\n6) Conserva in frigo, con il coperchio non chiuso del tutto, e rinfresca una volta a settimana.",
+  "note": "Pasta madre con idratazione al 50%, circa 300g iniziali.\nPer una pausa lunga si può essiccare: frulla con pari peso di farina e lascia asciugare un paio di giorni.\nL'esubero va bene per grissini, cracker e piadine.\nFonte: La Cucina Italiana, Marta Tovaglieri.\nhttps://www.lacucinaitaliana.it/article/come-fare-lievito-madre-ricetta-base-passaggi/",
+  "fonte": "La Cucina Italiana",
+  "tags": [
+   "lievito madre",
+   "pane",
+   "lievitati",
+   "fermentazione"
+  ]
  }
 ]
