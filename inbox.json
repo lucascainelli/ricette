@@ -308,5 +308,25 @@
    "vigilia",
    "natale"
   ]
+ },
+ {
+  "id": "inbox-20261223-baccala-mantecato-polenta",
+  "name": "Baccalà mantecato con polenta croccante",
+  "porzioni": 6,
+  "collezione": "Antipasti",
+  "date": "2026-12-23",
+  "ingredienti": "500g baccalà già dissalato e ammollato\n150ml olio di semi\n2 foglie alloro\n5 bacche ginepro\n8 grani pepe nero\n1500ml acqua\n250g farina di mais per polenta\n1 cucchiaio olio per la polenta",
+  "preparazione": "1) Eliminare le lische dal baccalà e tagliarlo a tocchetti.\n2) Metterlo in pentola con alloro, ginepro, pepe in grani e acqua. Cuocere 20 minuti, schiumando.\n3) Spegnere e far raffreddare completamente il baccalà nella sua acqua. Scolarlo e tenere l'acqua.\n4) Filtrare l'acqua, misurarne 1 litro e usarla per cuocere la polenta con la farina di mais. Assaggiare prima di salare.\n5) Stendere la polenta in una teglia, farla raffreddare e tagliarla a pezzi.\n6) Ungerla con un filo d'olio e renderla croccante in forno o in friggitrice ad aria.\n7) Togliere dal baccalà gli aromi e la pelle.\n8) Lavorarlo in planetaria con la foglia, o con le fruste elettriche, versando l'olio a filo fino a una crema omogenea.\n9) Servire il baccalà sulla polenta croccante.",
+  "note": "Dosi indicative: il video non le dà. Versare l'olio poco per volta e fermarsi quando la crema è soda.\nA Venezia la tradizione vuole lo stoccafisso, non il baccalà sotto sale.\nFonte: Denise Maestri, YouTube.\nhttps://www.youtube.com/watch?v=PRHL0zvRCDw\nFoto: Benreis, Wikimedia Commons, CC BY-SA 4.0.\nhttps://commons.wikimedia.org/wiki/File:Baccal%C3%A0_mantecato_con_polenta_La_Nuova_Perla.jpg",
+  "fonte": "Denise Maestri",
+  "territorio": "Veneto",
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Baccal%C3%A0_mantecato_con_polenta_La_Nuova_Perla.jpg/960px-Baccal%C3%A0_mantecato_con_polenta_La_Nuova_Perla.jpg",
+  "tags": [
+   "baccalà",
+   "pesce",
+   "polenta",
+   "natale",
+   "senza glutine"
+  ]
  }
 ]

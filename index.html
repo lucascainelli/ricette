@@ -566,6 +566,13 @@ function importInbox(){
     var added=0;
     items.forEach(function(it){
       if(!it||!it.id) return;
+      if(it.foto&&inboxDone.indexOf(it.id)>=0&&inboxDone.indexOf(it.id+'#foto')<0){
+        // Ricetta già importata da una versione senza supporto foto: aggiunge la foto una sola volta.
+        inboxDone.push(it.id+'#foto');
+        var ex=ricette.find(function(r){return r.id===it.id;});
+        if(ex&&!ex.fotoUrl&&!ex.fotoB64) ex.fotoUrl=it.foto;
+        added++;
+      }
       if(inboxDone.indexOf(it.id)>=0) return;
       if(it.patch){
         // Modifica a ricette esistenti: tutte le parole di it.patch devono comparire nel nome.
@@ -582,13 +589,14 @@ function importInbox(){
       }
       if(!it.name) return;
       inboxDone.push(it.id);
+      if(it.foto) inboxDone.push(it.id+'#foto');
       if(ricette.some(function(r){return r.id===it.id;})) return;
       var col=it.collezione?collections.find(function(c){return (c.name||'').toLowerCase()===String(it.collezione).toLowerCase();}):null;
       ricette.unshift({
         id:it.id,name:it.name,porzioni:it.porzioni||4,colId:col?col.id:null,
         ingredienti:it.ingredienti||'',preparazione:it.preparazione||'',note:it.note||'',
         tags:normTags(it.tags),fonte:it.fonte||undefined,territorio:it.territorio||undefined,
-        fotoUrl:null,fotoB64:null,date:it.date||today()
+        fotoUrl:it.foto||null,fotoB64:null,date:it.date||today()
       });
       added++;
     });
