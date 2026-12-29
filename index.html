@@ -965,6 +965,20 @@ function viewRicetta(id){
   renderViewerBody();
 }
 
+// Riga ingrediente -> quantità scalata + nome. Gestisce decimali, frazioni (1/2) e intervalli (2-3).
+// L'unità vale solo come parola intera: "1 cucchiaio", "1 limone" e "2 gambi" non vanno spezzati.
+var ING_RE=/^([0-9]+(?:[.,][0-9]+|\/[0-9]+)?)(?:\s*[-–]\s*([0-9]+(?:[.,][0-9]+|\/[0-9]+)?))?\s*(?:(kg|g|ml|cl|dl|cc|l|lb|oz|cucchiaini|cucchiaino|cucchiaio|cucchiai|tazze|tazza|pizzico|pizzichi|q\.?b\.?|pz|pezzi|pezzo|fette|fetta|spicchi|spicchio|mazzo|mazzi|foglie|foglia|rametti|rametto|filetti|filetto|bicchieri|bicchiere|litri|litro|etti|etto)(?![a-zà-ù0-9]))?\s*(.+)$/i;
+function ingNum(t){var p=t.split('/');return p.length>1?parseFloat(p[0])/parseFloat(p[1]):parseFloat(t.replace(',','.'));}
+function parseIng(line,scale){
+  var m=line.match(ING_RE);if(!m)return null;
+  function f(t){
+    if(scale===1) return t;
+    var v=ingNum(t)*scale;
+    return v%1===0?String(v):(v<1?v.toFixed(2).replace(/0$/,''):v.toFixed(1).replace(/\.0$/,''));
+  }
+  return {qty:(f(m[1])+(m[2]?'-'+f(m[2]):'')+' '+(m[3]||'')).trim(),name:m[4]};
+}
+
 function renderViewerBody(){
   var r=getRicetta(_viewId);if(!r)return;
   var foto=r.fotoUrl||r.fotoB64;
@@ -992,23 +1006,8 @@ function renderViewerBody(){
     h+='<div class="rv-ing-list">';
     r.ingredienti.split('\n').forEach(function(line){
       line=line.trim();if(!line)return;
-      // Try to extract leading quantity: number + optional unit
-      var m=line.match(/^([0-9]+(?:[.,][0-9]+)?(?:\s*-\s*[0-9]+(?:[.,][0-9]+)?)?\s*(?:g|kg|ml|l|cl|dl|cc|lb|oz|cucchiai?|cucchiaini?|tazze?|pizzico|q\.?b\.?|pz|pezzi|fette?|spicchi?|mazzo|mazzi|foglie?|rametti?|filetti?|bicchieri?|litri?|etti?|etti)?\s*)(.+)$/i);
-      if(m){
-        var qty=parseFloat(m[1].replace(',','.'));
-        var unit=m[1].replace(/^[0-9.,\s-]+/,'').trim();
-        var name=m[2];
-        var scaledQty;
-        if(!isNaN(qty)){
-          var scaled=qty*scale;
-          scaledQty=(scaled%1===0?scaled.toString():scaled.toFixed(1).replace(/\.0$/,''))+' '+unit;
-        } else {
-          scaledQty=m[1];
-        }
-        h+='<div class="rv-ing-item"><span class="rv-ing-qty">'+esc(scaledQty.trim())+'</span><span class="rv-ing-name">'+esc(name)+'</span></div>';
-      } else {
-        h+='<div class="rv-ing-item"><span class="rv-ing-qty">—</span><span class="rv-ing-name">'+esc(line)+'</span></div>';
-      }
+      var q=parseIng(line,scale);
+      h+='<div class="rv-ing-item"><span class="rv-ing-qty">'+esc(q?q.qty:'—')+'</span><span class="rv-ing-name">'+esc(q?q.name:line)+'</span></div>';
     });
     h+='</div></div>';
   }

@@ -435,5 +435,43 @@
    "lievito madre",
    "lievitati"
   ]
+ },
+ {
+  "id": "inbox-20261229-birra-pane-rustico",
+  "patch": [
+   "pane rustico",
+   "lievitazione naturale"
+  ],
+  "appendNote": "CON LIEVITO DI BIRRA (dosi indicative, non del libretto)\nAl posto dei 100g di lievito madre: 50g di farina di frumento forte + 50g di acqua + 5g di lievito di birra fresco (o 2g secco).\nTotale: 450g farina forte, 100g integrale, 400g acqua, 10g sale.\nFarina e acqua in più vanno nell'autolisi; il lievito si scioglie nei 20g di acqua tenuti da parte.\nPrima lievitazione 2-3 ore, seconda circa 1 ora a temperatura ambiente. Per la notte in frigo bastano 3g di fresco (1g secco)."
+ },
+ {
+  "id": "inbox-20261229-birra-pane-segale-purezza",
+  "patch": [
+   "pane di segale",
+   "purezza"
+  ],
+  "appendNote": "CON LIEVITO DI BIRRA (dosi indicative, non del libretto)\nAl posto dei 150g di lievito madre: 75g di segale + 75g di acqua + 8g di lievito di birra fresco (o 3g secco).\nTotale: 575g segale, 475g acqua, 10g sale.\nQui il lievito madre serve anche per l'acidità: senza, la mollica della segale pura può restare gommosa. Sostituire almeno 100g di acqua con yogurt bianco o latticello, oppure aggiungere 1 cucchiaio di aceto.\nPrima lievitazione 1-2 ore, seconda 45-60 minuti."
+ },
+ {
+  "id": "inbox-20261229-birra-pane-misto-segale",
+  "patch": [
+   "misto di segale"
+  ],
+  "appendNote": "CON LIEVITO DI BIRRA (dosi indicative, non del libretto)\nAl posto dei 120g di lievito madre: 60g di segale + 60g di acqua + 6g di lievito di birra fresco (o 2g secco).\nTotale: 310g segale, 250g frumento forte, 410g acqua, 10g sale.\nPer ritrovare un po' di acidità, sostituire circa 100g di acqua con latticello o yogurt bianco.\nPrima lievitazione 2 ore circa, seconda circa 1 ora a temperatura ambiente."
+ },
+ {
+  "id": "inbox-20261229-birra-ciabatta",
+  "patch": [
+   "ciabatta",
+   "lievitazione naturale"
+  ],
+  "appendNote": "CON LIEVITO DI BIRRA (dosi indicative, non del libretto)\nAl posto dei 100g di lievito madre: 50g di farina di frumento forte + 50g di acqua + 5g di lievito di birra fresco (o 2g secco).\nTotale: 550g farina forte, 450g acqua, 12g sale.\nFarina e acqua in più vanno nell'autolisi; il lievito si scioglie nei 50g di acqua tenuti da parte.\nPrima lievitazione 2-3 ore, fino al raddoppio; seconda 45-60 minuti."
+ },
+ {
+  "id": "inbox-20261229-birra-lievito-madre-liquido",
+  "patch": [
+   "lievito madre liquido"
+  ],
+  "appendNote": "SOSTITUIRLO CON LIEVITO DI BIRRA (proporzione indicativa, non del libretto)\n100g di lievito madre liquido = 50g farina + 50g acqua + 5g di lievito di birra fresco (o 2g secco).\nSecco = circa un terzo del fresco. Contano i segni dell'impasto più dell'orologio: col lievito di birra i tempi sono più brevi."
  }
 ]
