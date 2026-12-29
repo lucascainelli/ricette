@@ -125,7 +125,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .b{font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;white-space:nowrap}
 .b-tag{background:#FEF3C7;color:#92400E;cursor:pointer}.b-tag:hover{background:#FDE68A}
 .rcard-tags .b-tag{font-size:12.5px;padding:3px 8px}
-.rv-tags .b-tag{font-size:15px;padding:6px 13px}
 .b-col{background:#ECFDF5;color:#065F46}
 
 /* ── MODAL ── */
@@ -180,36 +179,55 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 #ricViewer{position:fixed;inset:0;background:#FAFAF8;z-index:300;display:none;flex-direction:column;overflow:hidden}
 #ricViewer.open{display:flex}
 .rv-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:10px;flex-shrink:0}
-.rv-title{font-size:19px;font-weight:800;flex:1;line-height:1.25;overflow-wrap:anywhere}
+.rv-title{font-size:17px;font-weight:800;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .15s}
+#ricViewer.scrolled .rv-title{opacity:1}
+.rv-topbar .btn{font-size:15px;padding:10px 14px}
+.rv-topbar .ico{width:44px;height:44px;color:var(--text2)}
+.rv-topbar .ico .isvg{width:22px;height:22px}
 .rv-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.rv-hero{width:100%;max-height:260px;object-fit:cover;display:block}
-.rv-hero-ph{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:60px;background:linear-gradient(135deg,#FEF3C7,#FDE68A)}
-.rv-content{padding:20px 20px 60px}
-.rv-section{margin-bottom:24px}
-.rv-section-label{font-size:15px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.rv-section-label::after{content:'';flex:1;height:1px;background:var(--border)}
-/* Porzioni scaler */
-.rv-porzioni{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:20px}
-.rv-por-label{font-size:17px;font-weight:700;color:var(--text2);flex:1}
-.rv-por-ctrl{display:flex;align-items:center;gap:8px}
-.rv-por-btn{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;font-size:16px;font-weight:700;color:var(--text2);display:flex;align-items:center;justify-content:center;transition:.12s;line-height:1}
-.rv-por-btn:hover{border-color:var(--accent);color:var(--accent);background:#FEF3C7}
-.rv-por-val{font-size:22px;font-weight:800;min-width:28px;text-align:center}
-/* Ingredienti */
-.rv-ing-list{display:flex;flex-direction:column;gap:7px}
-.rv-ing-item{display:flex;align-items:baseline;gap:8px;padding:7px 10px;border-radius:8px;transition:.12s}
-.rv-ing-item:hover{background:var(--surface)}
-.rv-ing-qty{font-size:18px;font-weight:800;color:var(--accent);min-width:72px;text-align:right;flex-shrink:0}
-.rv-ing-name{font-size:18px;color:var(--text);line-height:1.4}
+.rv-wrap{max-width:1160px;margin:0 auto;padding:20px 20px 70px}
+.rv-head{display:grid;grid-template-columns:3fr 2fr;min-height:360px;border-radius:18px;overflow:hidden;background:#F59E0B}
+.rv-head.nofoto{grid-template-columns:1fr;min-height:0}
+.rv-photo{position:relative;background:#FDE68A;min-height:260px}
+.rv-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-headtxt{padding:30px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;font-size:16px;font-weight:600;line-height:1.4;min-width:0}
+.rv-headtxt h1{font-size:40px;font-weight:800;line-height:1.08;letter-spacing:-.025em;overflow-wrap:anywhere}
+.rv-cols{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:44px;margin-top:32px;align-items:start}
+.rv-cols.one{grid-template-columns:1fr;max-width:760px}
+.rv-side{position:sticky;top:20px;min-width:0;max-height:calc(100vh - 100px);overflow-y:auto}
+.rv-main{min-width:0}
+.rv-wrap h2{font-size:25px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}
+.rv-wrap h3{font-size:18px;font-weight:800;margin:16px 0 6px}
+.rv-wrap button{font-family:var(--font)}
+.rv-wrap button:focus-visible,.rv-ing input:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+.rv-sec{margin-top:36px}
+/* Porzioni */
+.rv-por{display:flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:8px 8px 8px 16px;margin-bottom:10px;font-size:17px;font-weight:700}
+.rv-por span:first-child{flex:1}
+.rv-por button{width:44px;height:44px;border:none;border-radius:9px;background:#FEF3C7;color:var(--text);font-size:23px;font-weight:700;cursor:pointer;line-height:1}
+.rv-por button:hover{background:#FDE68A}
+.rv-por button:disabled{opacity:.4;cursor:default}
+.rv-por b{font-size:23px;font-weight:800;min-width:38px;text-align:center}
+/* Ingredienti: si toccano per spuntarli */
+.rv-ing{display:flex;align-items:flex-start;gap:12px;padding:11px 2px;border-bottom:1px solid var(--border);font-size:18px;line-height:1.35;cursor:pointer}
+.rv-ing input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent);flex-shrink:0;cursor:pointer}
+.rv-ing b{font-weight:800;color:var(--accent2)}
+.rv-ing input:checked+span{color:var(--text2);text-decoration:line-through}
+.rv-ing input:checked+span b{color:inherit}
 /* Preparazione */
-.rv-prep-steps{display:flex;flex-direction:column;gap:14px}
-.rv-prep-step{display:flex;gap:12px;align-items:flex-start}
-.rv-step-num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.rv-step-txt{font-size:18px;line-height:1.6;color:var(--text);flex:1}
+.rv-step{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--border);font-size:19px;line-height:1.55}
+.rv-step:first-of-type{padding-top:2px}
+.rv-step b{font-size:30px;font-weight:800;line-height:1;color:var(--accent);padding-top:1px}
+.rv-text{font-size:19px;line-height:1.55;margin-bottom:10px}
 /* Note */
-.rv-note{background:var(--surface);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:17px;line-height:1.6;color:var(--text2);font-style:italic}
-/* Tags */
-.rv-tags{display:flex;flex-wrap:wrap;gap:8px}
+.rv-notes{background:#FEF3C7;border-radius:14px;padding:18px 20px;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.rv-notes p+p{margin-top:9px}
+.rv-notes p.h{font-weight:800;margin-top:20px}
+.rv-notes p.h:first-child{margin-top:0}
+.rv-notes a{color:var(--accent2);font-weight:700}
+.rv-links{display:flex;flex-wrap:wrap;gap:9px}
+.rv-links button{background:var(--surface);border:1.5px solid var(--border);border-radius:100px;padding:10px 16px;font-size:15px;font-weight:600;color:var(--text);cursor:pointer}
+.rv-links button:hover{border-color:var(--accent)}
 
 /* ── SEARCH RESULTS ── */
 .sritem{display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;cursor:pointer;transition:.12s}
@@ -257,8 +275,15 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   .rgrid{grid-template-columns:1fr 1fr;gap:10px}
   .rcard-body{padding:8px 9px}
   .rcard-title{font-size:16px}
-  .rv-content{padding:14px 14px 60px}
+  .rv-topbar{padding:6px 8px}
+  .rv-wrap{padding:0 0 60px}
+  .rv-head{grid-template-columns:1fr;min-height:0;border-radius:0}
+  .rv-photo{min-height:280px}
+  .rv-headtxt{padding:18px 16px 20px;gap:8px}
+  .rv-headtxt h1{font-size:31px}
+  .rv-cols{margin-top:22px;padding:0 16px}
 }
+@media(max-width:800px){.rv-cols{grid-template-columns:1fr;gap:34px}.rv-side{position:static;max-height:none;overflow:visible}}
 @media(max-width:900px){.hm-cols{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){
   .hm-day{grid-template-columns:1fr;min-height:0}
@@ -317,10 +342,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   <div class="rv-topbar">
     <button class="btn ghost sm" onclick="closeViewer()"><svg class="isvg isz-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Indietro</button>
     <span class="rv-title" id="rvTitle">—</span>
-    <button class="ico" id="rvFavBtn" onclick="toggleFav(null)"><svg class="isvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-    <button class="ico" id="rvEditBtn" onclick="openEditRicettaM(null)"><svg class="isvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+    <button class="ico" id="rvFavBtn" aria-label="Preferita" title="Preferita" onclick="toggleFav(null)"><svg class="isvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+    <button class="ico" id="rvEditBtn" aria-label="Modifica" title="Modifica" onclick="openEditRicettaM(null)"><svg class="isvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
   </div>
-  <div class="rv-body" id="rvBody"></div>
+  <div class="rv-body" id="rvBody" onscroll="document.getElementById('ricViewer').classList.toggle('scrolled',this.scrollTop>260)"></div>
 </div>
 
 <!-- MODAL: NUOVA/MODIFICA RICETTA -->
@@ -1010,7 +1035,9 @@ function viewRicetta(id){
   document.getElementById('ricViewer').classList.add('open');
   document.body.style.overflow='hidden';
   updateFavBtn();
+  _ingDone={};
   renderViewerBody();
+  document.getElementById('rvBody').scrollTop=0;
 }
 
 // Riga ingrediente -> quantità scalata + nome. Gestisce decimali, frazioni (1/2) e intervalli (2-3).
@@ -1027,79 +1054,92 @@ function parseIng(line,scale){
   return {qty:(f(m[1])+(m[2]?'-'+f(m[2]):'')+' '+(m[3]||'')).trim(),name:m[4]};
 }
 
+// Ingredienti spuntati: valgono finché la ricetta resta aperta
+var _ingDone={};
+// Preparazione -> passaggi. Usa i numeri scritti ("1) …"); senza numeri valgono i blocchi separati da riga vuota.
+function parseSteps(txt){
+  var num=/^(\d{1,2})(?:\)\s*|\.\s+)(.+)$/, out=[];
+  var lines=txt.split('\n').map(function(l){return l.trim();}).filter(Boolean);
+  if(lines.filter(function(l){return num.test(l);}).length>1){
+    lines.forEach(function(l){
+      var m=l.match(num), last=out[out.length-1];
+      if(m) out.push({n:m[1],t:m[2]});
+      else if(/:$/.test(l)) out.push({h:l.slice(0,-1)});
+      else if(last&&last.n) last.t+='\n'+l;
+      else out.push({t:l});
+    });
+    return out;
+  }
+  var blocks=txt.split(/\n\s*\n/).map(function(b){return b.trim();}).filter(Boolean);
+  if(blocks.length>1) return blocks.map(function(b,i){return {n:i+1,t:b.replace(num,'$2')};});
+  return lines.map(function(l){return {t:l};});
+}
+function escBr(t){return esc(t).replace(/\n/g,'<br>');}
+function noteHtml(txt){
+  return txt.split('\n').map(function(l){return l.trim();}).filter(Boolean).map(function(l){
+    var h=esc(l).replace(/https?:\/\/[^\s<"]+/g,function(u){
+      return '<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]+'</a>';
+    });
+    return '<p'+(/^[A-ZÀ-Ý' ]{8,}/.test(l)?' class="h"':'')+'>'+h+'</p>';
+  }).join('');
+}
+// Dalla ricetta a una sezione
+function goFromViewer(k,v){
+  closeViewer();
+  var q=document.getElementById('gSearch');if(q)q.value='';
+  if(k==='tag'){activeTag=null;setTag(v);}
+  else if(k==='col') setCol(v);
+  else setGrp(k,v);
+}
+
 function renderViewerBody(){
   var r=getRicetta(_viewId);if(!r)return;
-  var foto=r.fotoUrl||r.fotoB64;
-  var scale=_viewPorzioni/_viewBasePorzioni;
-  var h='';
+  var foto=fotoOf(r), col=getCol(r.colId), scale=_viewPorzioni/_viewBasePorzioni;
+  document.getElementById('rvTitle').textContent=r.name||'Ricetta';
+  var h='<div class="rv-wrap">';
 
-  if(foto) h+='<img class="rv-hero" src="'+foto+'">';
-  else h+='<div class="rv-hero-ph">🍽️</div>';
+  h+='<header class="rv-head'+(foto?'':' nofoto')+'">';
+  if(foto) h+='<div class="rv-photo"><img src="'+esc(foto).replace(/"/g,'&quot;')+'" alt="" onerror="this.closest(\'.rv-head\').classList.add(\'nofoto\');this.parentNode.remove()"></div>';
+  h+='<div class="rv-headtxt"><h1>'+esc(r.name||'Ricetta')+'</h1>';
+  if(r.fonte) h+='<div>Fonte: '+esc(r.fonte)+'</div>';
+  h+='</div></header>';
 
-  h+='<div class="rv-content">';
-
-  // Porzioni scaler
-  h+='<div class="rv-porzioni">';
-  h+='<span class="rv-por-label">Porzioni</span>';
-  h+='<div class="rv-por-ctrl">';
-  h+='<button class="rv-por-btn" onclick="changePorzioni(-1)">−</button>';
-  h+='<span class="rv-por-val" id="rvPorVal">'+_viewPorzioni+'</span>';
-  h+='<button class="rv-por-btn" onclick="changePorzioni(1)">+</button>';
-  h+='</div></div>';
-
-  // Ingredienti
-  if(r.ingredienti&&r.ingredienti.trim()){
-    h+='<div class="rv-section">';
-    h+='<div class="rv-section-label">Ingredienti</div>';
-    h+='<div class="rv-ing-list">';
-    r.ingredienti.split('\n').forEach(function(line){
-      line=line.trim();if(!line)return;
+  var ing=(r.ingredienti||'').split('\n').map(function(l){return l.trim();}).filter(Boolean);
+  h+='<div class="rv-cols'+(ing.length?'':' one')+'">';
+  if(ing.length){
+    h+='<section class="rv-side"><h2>Ingredienti</h2>';
+    h+='<div class="rv-por"><span>Porzioni</span><button aria-label="Meno porzioni" onclick="changePorzioni(-1)"'+(_viewPorzioni<=1?' disabled':'')+'>−</button><b>'+_viewPorzioni+'</b><button aria-label="Più porzioni" onclick="changePorzioni(1)">+</button></div>';
+    ing.forEach(function(line,i){
+      if(/:$/.test(line)){h+='<h3>'+esc(line.slice(0,-1))+'</h3>';return;}
       var q=parseIng(line,scale);
-      h+='<div class="rv-ing-item"><span class="rv-ing-qty">'+esc(q?q.qty:'—')+'</span><span class="rv-ing-name">'+esc(q?q.name:line)+'</span></div>';
+      h+='<label class="rv-ing"><input type="checkbox"'+(_ingDone[i]?' checked':'')+' onchange="_ingDone['+i+']=this.checked"><span>'+(q?'<b>'+esc(q.qty)+'</b> '+esc(q.name):esc(line))+'</span></label>';
     });
-    h+='</div></div>';
+    h+='</section>';
   }
 
-  // Preparazione
-  if(r.preparazione&&r.preparazione.trim()){
-    h+='<div class="rv-section">';
-    h+='<div class="rv-section-label">Preparazione</div>';
-    var steps=r.preparazione.split(/\n\n+/).map(function(s){return s.trim();}).filter(Boolean);
-    if(steps.length>1){
-      h+='<div class="rv-prep-steps">';
-      steps.forEach(function(s,i){
-        h+='<div class="rv-prep-step"><div class="rv-step-num">'+(i+1)+'</div><div class="rv-step-txt">'+esc(s)+'</div></div>';
-      });
-      h+='</div>';
-    } else {
-      // Single block: split by newline for readability
-      h+='<div style="font-size:18px;line-height:1.6;color:var(--text)">'+r.preparazione.split('\n').map(function(l){return l.trim()?'<p style="margin-bottom:6px">'+esc(l)+'</p>':'';}).join('')+'</div>';
-    }
-    h+='</div>';
+  h+='<div class="rv-main">';
+  if((r.preparazione||'').trim()){
+    h+='<section><h2>Preparazione</h2>';
+    parseSteps(r.preparazione).forEach(function(s){
+      if(s.h) h+='<h3>'+esc(s.h)+'</h3>';
+      else if(s.n) h+='<div class="rv-step"><b>'+s.n+'</b><div>'+escBr(s.t)+'</div></div>';
+      else h+='<p class="rv-text">'+escBr(s.t)+'</p>';
+    });
+    h+='</section>';
   }
+  if((r.note||'').trim()) h+='<section class="rv-sec"><h2>Note</h2><div class="rv-notes">'+noteHtml(r.note)+'</div></section>';
 
-  // Note
-  if(r.note&&r.note.trim()){
-    h+='<div class="rv-section">';
-    h+='<div class="rv-section-label">Note</div>';
-    h+='<div class="rv-note">'+esc(r.note)+'</div>';
-    h+='</div>';
+  var links=[];
+  if(col) links.push(['col',col.id,(col.icon?col.icon+' ':'')+col.name]);
+  if(r.fonte) links.push(['fonte',r.fonte.trim(),r.fonte]);
+  if(r.territorio) links.push(['territorio',r.territorio.trim(),r.territorio]);
+  (r.tags||[]).forEach(function(t){links.push(['tag',t,t]);});
+  if(links.length){
+    h+='<section class="rv-sec"><h2>Trova ricette simili</h2><div class="rv-links">';
+    links.forEach(function(l){h+='<button data-k="'+l[0]+'" data-v="'+esc(l[1]).replace(/"/g,'&quot;')+'" onclick="goFromViewer(this.dataset.k,this.dataset.v)">'+esc(l[2])+'</button>';});
+    h+='</div></section>';
   }
-
-  if(r.fonte||r.territorio){
-    h+='<div class="rv-section"><div class="rv-note">'+(r.fonte?'<b>Fonte:</b> '+esc(r.fonte):'')+(r.fonte&&r.territorio?' &nbsp;·&nbsp; ':'')+(r.territorio?'<b>Territorio:</b> '+esc(r.territorio):'')+'</div></div>';
-  }
-
-  // Tags
-  if(r.tags&&r.tags.length){
-    h+='<div class="rv-section">';
-    h+='<div class="rv-section-label">Tag</div>';
-    h+='<div class="rv-tags">';
-    r.tags.forEach(function(t){h+='<span class="b b-tag">'+esc(t)+'</span>';});
-    h+='</div></div>';
-  }
-
-  h+='</div>'; // rv-content
+  h+='</div></div></div>';
   document.getElementById('rvBody').innerHTML=h;
 }
 
